@@ -108,7 +108,7 @@ func loadOne(ctx context.Context, ext *k6registry.Extension, lint bool, checks [
 		ext.Versions = tagsToVersions(tags)
 	}
 
-	if !lint || ext.Module == k6Module {
+	if !lint || isK6Module(ext.Module) {
 		return nil
 	}
 
